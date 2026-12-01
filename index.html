@@ -5,7 +5,7 @@
 /* ===== URL WEB APP GOOGLE APPS SCRIPT =====
    Tampal URL Web App (berakhir dengan /exec) DI ANTARA tanda petikan " " di bawah.
    Boleh tampal URL biasa (https://script.google.com/...) — TIDAK perlu atob / tukar kod. */
-var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxEL8K0r0c16gFXkeAQ_B1XR6_CidOAQcW0gSYNIJppHAZb7vuLT85XfFlKw-QURhBpNA/exec";
+var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxpdvDbAPk2tN0uLx_v2_YF3xSPkbz5raH0rrDC--NTPFBl_QU5lYEOZnCSHhBdBmi2/exec";
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -85,6 +85,15 @@ table.t tr:hover td{background:#faf6ec}
 .aib{margin-top:6px;font:600 11px/1 inherit;padding:6px 10px;border-radius:999px;border:1px solid var(--brand,#0f766e);background:transparent;color:var(--brand,#0f766e);cursor:pointer}.aib:disabled{opacity:.6;cursor:wait}
 select.tpsel{padding:6px;border-radius:8px;border:1px solid var(--line);font-weight:700;width:64px;text-align:center}
 select.tpsel.auto{animation:tpflash .75s ease-out}
+/* v31: select TP diwarnakan ikut nilai (palet --tp1..--tp6 yang sama seperti lencana TP) —
+   !important perlu kerana peraturan "paparan tajam" menetapkan background:#FFFFFF!important */
+select.tpsel.tp1{background:var(--tp1)!important;border-color:var(--tp1)!important;color:#fff!important}
+select.tpsel.tp2{background:var(--tp2)!important;border-color:var(--tp2)!important;color:#fff!important}
+select.tpsel.tp3{background:var(--tp3)!important;border-color:var(--tp3)!important;color:#4a3a00!important}
+select.tpsel.tp4{background:var(--tp4)!important;border-color:var(--tp4)!important;color:#fff!important}
+select.tpsel.tp5{background:var(--tp5)!important;border-color:var(--tp5)!important;color:#fff!important}
+select.tpsel.tp6{background:var(--tp6)!important;border-color:var(--tp6)!important;color:#fff!important}
+select.tpsel.tp0{background:#fff!important;border-color:#CBD5E1!important;color:var(--ink)!important}
 @keyframes tpflash{0%{box-shadow:0 0 0 0 rgba(201,150,43,.6)}100%{box-shadow:0 0 0 9px rgba(201,150,43,0)}}
 .tpx{margin-top:5px;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;white-space:nowrap}
 .tptag{font-size:9px;font-weight:800;letter-spacing:.5px;padding:1px 6px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
@@ -106,7 +115,7 @@ select.tpsel.auto{animation:tpflash .75s ease-out}
 .mob{display:none}
 .hint{font-size:13px;color:var(--ink-2);background:var(--gold-soft);border-radius:12px;padding:10px 14px}
 /* ---------- Laporan (cetakan) ---------- */
-.sheet{background:#fff;color:#1a2b2c;width:210mm;min-height:297mm;padding:11mm 13mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:Arial,Helvetica,sans-serif;font-size:11px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{background:#fff;color:#1a2b2c;width:297mm;min-height:210mm;padding:11mm 13mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:Arial,Helvetica,sans-serif;font-size:11px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet .hd{display:flex;align-items:center;gap:14px;padding-bottom:9px;border-bottom:3px solid #0F2A5C;position:relative}
 .sheet .hd:after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid #c9a24a}
 .sheet .hd img{width:58px;height:58px;object-fit:contain}
@@ -279,7 +288,7 @@ select.tpsel.auto{animation:tpflash .75s ease-out}
 .logo-up .pv img{width:100%;height:100%;object-fit:contain}
 
 /* ---------- Laporan Kreatif Sekolah Menengah (KSSMPK — Royal Navy & Gold) ---------- */
-.sheet-sm{background:#fff;color:#14213d;width:210mm;min-height:297mm;padding:10mm 12mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:10.5px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet-sm{background:#fff;color:#14213d;width:297mm;min-height:210mm;padding:10mm 12mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:10.5px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet-sm .sm-top{background:linear-gradient(135deg,#14213d 0%,#1d3557 65%,#26466d 100%);color:#fff;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:14px;border-bottom:3.5px solid #F59E0B}
 .sheet-sm .sm-top img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
 .sheet-sm .sm-top .sm-lg{width:54px;height:54px;border-radius:10px;background:#F59E0B;color:#14213d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;font-family:Fraunces}
@@ -329,11 +338,11 @@ select.tpsel.auto{animation:tpflash .75s ease-out}
 .cert-sm .sch,.cert-sm .nm,.cert-sm .sigs .mid b{color:#14213d}
 .cert-sm .ttl{background:linear-gradient(180deg,#14213d,#26466d);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cert-sm td.c span{background:#14213d}
-@media print{.sheet-sm{box-shadow:none;margin:0;page-break-after:always;break-after:page;height:297mm;min-height:0;overflow:hidden;box-sizing:border-box}.sheet-sm .ul-tools button,.sheet-sm .ul-editor,.sheet-sm .ul-actions,.sheet-sm .py-btn,.sheet-sm .py-editor{display:none!important}.sheet-sm .py{padding-right:0}}
+@media print{.sheet-sm{box-shadow:none;margin:0;page-break-after:always;break-after:page;height:210mm;min-height:0;overflow:hidden;box-sizing:border-box}.sheet-sm .ul-tools button,.sheet-sm .ul-editor,.sheet-sm .ul-actions,.sheet-sm .py-btn,.sheet-sm .py-editor{display:none!important}.sheet-sm .py{padding-right:0}}
 
 
 /* ---------- Pelaporan Penuh Setiap Subjek Sekolah Menengah (KSSMPK — Executive) ---------- */
-.sheet-sub{background:#fff;color:#14213d;width:210mm;min-height:297mm;padding:10mm 12mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:10.5px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet-sub{background:#fff;color:#14213d;width:297mm;min-height:210mm;padding:10mm 12mm 10mm;margin:0 auto 20px;box-shadow:var(--shadow);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:10.5px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet-sub .sub-kpm{background:linear-gradient(135deg,#0d1b36 0%,#183059 60%,#234575 100%);color:#fff;border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:14px;border-bottom:4px solid #F59E0B;position:relative;overflow:hidden}
 .sheet-sub .sub-kpm:after{content:"";position:absolute;right:-24px;top:-24px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,43,.28),transparent 70%);pointer-events:none}
 .sheet-sub .sub-kpm img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
@@ -391,7 +400,7 @@ select.tpsel.auto{animation:tpflash .75s ease-out}
 .sheet-sub .ed-wrap [hidden]{display:none!important}
 .sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 @media print{
-  .sheet-sub{box-shadow:none;margin:0;page-break-after:always;break-after:page;height:297mm;min-height:0;overflow:hidden;box-sizing:border-box}
+  .sheet-sub{box-shadow:none;margin:0;page-break-after:always;break-after:page;height:210mm;min-height:0;overflow:hidden;box-sizing:border-box}
   .sheet-sub .ed-btn,.sheet-sub .ed-box,.sheet-sub .ul-tools button,.sheet-sub .ul-editor,.sheet-sub .ul-actions{display:none!important}
   .sheet-sub .ed-wrap{padding-right:0}
 }
@@ -520,7 +529,7 @@ select.tpsel.auto{animation:tpflash .75s ease-out}
   .app,.toast,.modal,.loader,#boot,.sync{display:none!important}
   #printArea{display:block}
   .sheet,.cert,.prof{box-shadow:none;margin:0;page-break-after:always;break-after:page}
-  .sheet{height:297mm;min-height:0;overflow:hidden;box-sizing:border-box}
+  .sheet{height:210mm;min-height:0;overflow:hidden;box-sizing:border-box}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:980px){
@@ -544,6 +553,9 @@ body{background:
 .side{background:linear-gradient(180deg,#0F2A5C 0%,#12336E 55%,#0B1E42 100%)!important;background-image:linear-gradient(180deg,#0F2A5C 0%,#12336E 55%,#0B1E42 100%)!important;color:#EAF2FF!important;
   border-right:4px solid #F59E0B;box-shadow:8px 0 30px -20px rgba(15,42,92,.5)}
 .side *{color:inherit}
+/* v33: teks dalam petak pilih sidebar (kelas & sekolah) mesti GELAP — latarnya putih
+   (peraturan "paparan tajam"), tetapi teks mewarisi #EAF2FF sidebar jadi tidak nampak */
+.side select,.side select option{color:#0F2A5C!important}
 .logo .mark{color:#0F2A5C!important;background:linear-gradient(145deg,#FDE68A,#F59E0B 55%,#D97706);box-shadow:0 4px 0 #92400E,0 10px 18px -6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
 .logo b{color:#fff}
 .logo small{color:#BFDBFE}
@@ -740,6 +752,10 @@ table.t tr:hover td{background:#EFF6FF}
 .dx-bar{height:6px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
 .dx-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#06b6d4,#818cf8);box-shadow:0 0 12px rgba(34,211,238,.7)}
 .dx-bar span.ok{background:linear-gradient(90deg,#10b981,#34d399)}
+/* v34: nama mata pelajaran + guru & tarikh kemaskini di bawahnya (panel Kemajuan Pengisian) */
+.dx-rl .dx-nm{flex:1;min-width:0}
+.dx-rl .dx-nm b{display:block}
+.dx-rl .dx-nm small{display:block;font-size:10.5px;color:var(--dxm);margin-top:2px;line-height:1.45}
 .dx-donut{position:relative;height:250px;margin:6px 0 10px}
 .dx-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
 .dx-mid .v{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:800;color:#fff;text-shadow:0 0 16px #22d3ee}
@@ -1325,6 +1341,9 @@ V.dash = () => {
   const avg=cnt?(sum/cnt):0; const now=new Date();
   const sub=`${esc(T().PELAPORAN)} • ${esc(T().NAMA_SEKOLAH)} • Tarikh pelaporan ${fmtDate(T().TARIKH_PELAPORAN)}`;
   const ring=(v,max,c)=>{const r=26,C=2*Math.PI*r,o=C*(1-Math.min(1,v/max||0));return `<svg class="dx-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" class="trk"/><circle cx="32" cy="32" r="${r}" class="val" style="stroke:${c};stroke-dasharray:${C};stroke-dashoffset:${o}"/></svg>`;};
+  // v34: tarikh terakhir data mata pelajaran dikemaskini — DIKEMASKINI paling baharu
+  // dalam kalangan baris markah mata pelajaran itu (backend cap setiap kali simpan)
+  const akhirKemaskini = kod => { let t=0; st.forEach(s=>{ const r=mk(s.ID_MURID,kod); const d=r&&r.DIKEMASKINI?new Date(r.DIKEMASKINI).getTime():0; if(d&&!isNaN(d)&&d>t) t=d; }); return t?new Date(t):null; };
   $('#view').innerHTML = `<div class="dx">
   <div class="dx-hero"><div class="dx-grid"></div><div class="dx-scan"></div>
     <div class="dx-hero-in"><div><div class="dx-tag"><i></i>SISTEM AKTIF • e-PBD PPKI</div><h1 class="dx-h">Selamat datang</h1><div class="dx-sub">${sub}</div></div>
@@ -1339,7 +1358,8 @@ V.dash = () => {
   <div class="dx-two">
     <div class="dx-panel"><div class="dx-ph"><span>// KEMAJUAN PENGISIAN</span><b>mengikut mata pelajaran</b></div>
       ${mps.map((m,i)=>{const f=st.filter(s=>tpNum((mk(s.ID_MURID,m.KOD_MP)||{}).TP_KESELURUHAN)).length; const p=st.length?Math.round(f/st.length*100):0;
-        return `<div class="dx-row"><div class="dx-rl"><em>${String(i+1).padStart(2,'0')}</em><b>${esc(m.NAMA_MATA_PELAJARAN)}</b><span>${f}/${st.length}</span><strong class="${p==100?'ok':p==0?'no':''}">${p}%</strong></div><div class="dx-bar"><span style="width:${p}%" class="${p==100?'ok':p==0?'no':''}"></span></div></div>`}).join('')}
+        const tk=akhirKemaskini(m.KOD_MP);
+        return `<div class="dx-row"><div class="dx-rl"><em>${String(i+1).padStart(2,'0')}</em><div class="dx-nm"><b>${esc(m.NAMA_MATA_PELAJARAN)}</b><small>👤 ${esc((m.NAMA_GURU_MP||'').trim()||'—')} • ${tk?'🕒 Dikemaskini '+fmtDate(tk):'🕒 Belum dikemaskini'}</small></div><span>${f}/${st.length}</span><strong class="${p==100?'ok':p==0?'no':''}">${p}%</strong></div><div class="dx-bar"><span style="width:${p}%" class="${p==100?'ok':p==0?'no':''}"></span></div></div>`}).join('')}
     </div>
     <div class="dx-panel"><div class="dx-ph"><span>// TABURAN TP</span><b>tahap penguasaan kelas</b></div>
       <div class="dx-donut"><canvas id="chDash"></canvas><div class="dx-mid"><div class="v">${cnt}</div><div class="k">REKOD TP</div></div></div>
@@ -2041,7 +2061,9 @@ function tukarMp(kod, el){
 V.markah = () => {
   const mps=subjects(true); if(!S.mpSel || !mps.find(m=>m.KOD_MP===S.mpSel)) S.mpSel=(subjects()[0]||mps[0]||{}).KOD_MP;
   const mp=mps.find(m=>m.KOD_MP===S.mpSel); const cs=mp?comps(mp):[]; const st=students(); const dis=isAdmin()?'':'disabled';
-  const opt=v=>['',...Array.from({length:maxTP()},(_,i)=>i+1)].map(o=>`<option value="${o}" ${String(tpNum(v)||'')===String(o)?'selected':''}>${o?o:'–'}</option>`).join('');
+  // v31: warna pilihan TP (nilai sama seperti --tp1..--tp6 dalam :root) — supaya senarai juntai juga berwarna
+  const WARNA_TP={1:'#DC2626',2:'#EA580C',3:'#D97706',4:'#059669',5:'#0891B2',6:'#1D4ED8'};
+  const opt=v=>['',...Array.from({length:maxTP()},(_,i)=>i+1)].map(o=>`<option value="${o}" ${String(tpNum(v)||'')===String(o)?'selected':''}${o?` style="background:${WARNA_TP[o]};color:${o===3?'#4a3a00':'#fff'}"`:''}>${o?o:'–'}</option>`).join('');
   $('#view').innerHTML = head('Rekod Prestasi Murid','Isi TP bagi setiap bidang/komponen — TP keseluruhan dikira sendiri daripada purata bidang, dan masih boleh anda tukar.', isAdmin()?`<button class="btn pri" id="btnSimpanRekod" onclick="saveMarkah(this)">💾 Simpan Rekod</button>`:'')+lockNote()+
   `<div class="card" style="margin-bottom:16px"><div class="row"><div style="min-width:280px;flex:1"><label class="l">Mata pelajaran</label><select class="f" onchange="tukarMp(this.value,this)">
    ${mps.map(m=>`<option value="${m.KOD_MP}" ${m.KOD_MP===S.mpSel?'selected':''}>${esc(m.NAMA_MATA_PELAJARAN)}${String(m.AKTIF).toUpperCase()==='Y'?'':' (tidak aktif)'}</option>`).join('')}</select></div>
@@ -2103,6 +2125,16 @@ function tpAvg(tr){
   return {raw, tp:Math.max(1,Math.min(maxTP(),Math.round(raw)))};
 }
 function tpFmt(n){ return String(n.toFixed(2).replace(/\.?0+$/,'')); }
+/* v31: warna select TP ikut nilai — supaya guru kenal pasti TP sepintas lalu (palet sama seperti lencana TP) */
+function warnaTpSel(sel){
+  if(!sel) return;
+  const n=tpNum(sel.value)||0;
+  sel.classList.remove('tp0','tp1','tp2','tp3','tp4','tp5','tp6');
+  sel.classList.add('tp'+n);
+}
+function warnaTpSemua(root){
+  (root||document).querySelectorAll('select.tpsel').forEach(warnaTpSel);
+}
 function syncTP(tr, flash){
   const sel=tr.querySelector('select[data-k="TP_KESELURUHAN"]'); if(!sel) return;
   const a=tpAvg(tr), manual=tr.dataset.tpManual==='1';
@@ -2110,6 +2142,7 @@ function syncTP(tr, flash){
     const want=a?String(a.tp):'';
     if(sel.value!==want){ sel.value=want; if(flash){ sel.classList.remove('auto'); void sel.offsetWidth; sel.classList.add('auto'); } }
   }
+  warnaTpSel(sel); // v31: warna ikut nilai keseluruhan yang sedang dipaparkan
   const box=tr.querySelector('[data-tpx]'); if(!box) return;
   const purat = a?`purata ${tpFmt(a.raw)} → TP ${a.tp}`:'isi bidang dulu';
   box.innerHTML = manual
@@ -2124,11 +2157,13 @@ function bindTP(){
     tr.dataset.tpManual = (sel && tpNum(sel.value) && a && tpNum(sel.value)!==a.tp) ? '1' : '0';
     syncTP(tr);
   });
+  warnaTpSemua(tb); // v31: warnakan semua select TP (komponen + keseluruhan) semasa render
   tb.addEventListener('change', e=>{
     const el=e.target; if(!el || !el.dataset) return;
     const tr=el.closest('tr'); if(!tr) return;
     if(tpIsK(el.dataset.k)) syncTP(tr, true);
     else if(el.dataset.k==='TP_KESELURUHAN'){ tr.dataset.tpManual = el.value?'1':'0'; syncTP(tr); }
+    warnaTpSel(el); // v31: select yang baru ditukar terus bertukar warna
   });
 }
 function tpAuto(tr){ tr.dataset.tpManual='0'; syncTP(tr,true); kemasKiniButangSimpan(); }
@@ -2293,10 +2328,11 @@ function kumpulBarisMarkah(){
    perlu muat turun semula keseluruhan dataset. */
 function gabungMarkah(rows, kod){
   if(!S.data) return; S.data.markah=S.data.markah||[];
+  const kini=new Date().toISOString(); // v34: cap masa tempatan — backend turut cap DIKEMASKINI semasa simpan, disegar semula dari pelayan pada muat seterusnya
   (rows||[]).forEach(r=>{
     const ada=S.data.markah.find(x=>x.ID_MURID===r.ID_MURID && x.KOD_MP===kod);
-    if(ada){ Object.keys(r).forEach(k=>{ ada[k]=r[k]; }); ada.KOD_MP=kod; }
-    else { const o=Object.assign({},r); o.KOD_MP=kod; S.data.markah.push(o); }
+    if(ada){ Object.keys(r).forEach(k=>{ ada[k]=r[k]; }); ada.KOD_MP=kod; ada.DIKEMASKINI=kini; }
+    else { const o=Object.assign({},r); o.KOD_MP=kod; o.DIKEMASKINI=kini; S.data.markah.push(o); }
   });
 }
 function gabungUlasan(rows){
@@ -2555,15 +2591,15 @@ function reportHTML(s, editable=false){
    </div><div class="ft"><span>Dijana oleh e-PBD PPKI • Pentaksiran Bilik Darjah</span><span>Dokumen sulit untuk ibu bapa / penjaga</span></div>
   </div>`;
 }
-/* Laporan Murid = satu pakej bagi setiap murid: Laporan PBD (A4 menegak) + Profil Prestasi / Spider Chart
+/* Laporan Murid = satu pakej bagi setiap murid: Laporan PBD (A4 melintang) + Profil Prestasi / Spider Chart
    (A4 melintang) + Sijil PBD (A4 melintang). Dicetak bersama mengikut susunan ini. */
 /* Kecilkan kandungan laporan supaya tidak melimpah ke muka surat kedua (tandatangan, petunjuk TP & kaki
-   laporan kekal di muka surat yang sama). Ruang kandungan = A4 297mm tolak jidar atas 11mm & ruang kaki 17mm. */
-const SHEET_MAX_PX = 269 * 96 / 25.4;
+   laporan kekal di muka surat yang sama). Ruang kandungan = A4 210mm (melintang) tolak jidar atas 11mm & ruang kaki 17mm. */
+const SHEET_MAX_PX = 182 * 96 / 25.4; // v32: 210 - 11 - 17 = 182mm
 function fitSheets(root){
   (root||document).querySelectorAll('.sheet-in').forEach(el=>{
     el.style.zoom=''; const h=el.offsetHeight;
-    if(h>SHEET_MAX_PX) el.style.zoom=String(Math.max(0.55, Math.floor(SHEET_MAX_PX/h*1000)/1000));
+    if(h>SHEET_MAX_PX) el.style.zoom=String(Math.max(0.45, Math.floor(SHEET_MAX_PX/h*1000)/1000)); // v32: lantai 0.45 supaya laporan panjang tetap muat sekeping A4 melintang
   });
 }
 /* ---------- Sijil: nama murid auto-muat dalam A4 (v30) ----------
@@ -2961,9 +2997,8 @@ function printDocs(kind, ids, onlyKod='ALL'){
   muatNamaSijilSemua(pa); // v30: nama sijil auto-muat A4 sebelum cetak
   fitSheets(pa); pa.style.cssText='';
   let ps=document.getElementById('pageStyle'); if(!ps){ps=document.createElement('style');ps.id='pageStyle';document.head.appendChild(ps);}
-  // pakej: laporan A4 menegak, spider chart & sijil A4 melintang dalam PDF yang sama
-  ps.textContent = kind==='pakej' ? '@page{size:A4 portrait;margin:0}@page land{size:A4 landscape;margin:0}#printArea .cert,#printArea .prof{page:land}'
-    : kind==='cert' ? '@page{size:A4 landscape;margin:0}' : '@page{size:A4 portrait;margin:0}';
+  // v32: SEMUA dokumen kini A4 melintang — laporan, spider chart & sijil dalam PDF yang sama
+  ps.textContent = '@page{size:A4 landscape;margin:0}';
   // Tetapkan nama fail PDF automatik (Nama Murid - Kelas - Pelaporan PBD Sesi)
   window._origDocTitle = window._origDocTitle || document.title;
   const pdfName = pdfDocTitle(list, kind, onlyKod);
